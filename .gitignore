@@ -1,5 +1,9 @@
 venv/
 venv
+.venv/
 __pycache__/
 *.pyc
 .DS_Store
+data/phishing-dataset/
+data/*.npz
+data/*.parquet
