@@ -57,7 +57,9 @@ def extract_url_features(url: str) -> dict:
         path = ""
         query = ""
 
-    url_clean = raw_url
+    # Normalize away explicit scheme for lexical features so bare domains and
+    # http/https URLs are scored consistently without scheme-collection bias.
+    url_clean = re.sub(r'^https?://', '', raw_url, flags=re.IGNORECASE)
     url_length = len(url_clean)
     domain_length = len(hostname)
     path_length = len(path)

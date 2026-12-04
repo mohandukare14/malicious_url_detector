@@ -1,30 +1,21 @@
-# Model Training & Evaluation Report
+# Neural Network Training & Evaluation Report
 
-- **Task:** Zero-Day Phishing & Malicious URL Classification
-- **Dataset Size:** 1500 URLs (Balanced: 50% Benign, 50% Malicious)
+- **Model:** PyTorch `PhishingNeuralNet` (Char-CNN + N-Gram MLP, 1,231,233 parameters)
+- **Dataset:** `data/phishing-dataset/combined_reduced.json` (77,438 unique samples)
 - **Train/Test Split:** 80% / 20% Stratified
+- **Epochs:** 100 (`6959.36s` on `cuda`)
 
-## 1. Comparative Performance
+## Validation Performance (Best Checkpoint)
 
-| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Logistic Regression (Baseline)** | 99.67% | 99.34% | 100.00% | 0.9967 | 1.0000 |
-| **Random Forest Classifier (Ensemble)** | **99.67%** | **100.00%** | **99.33%** | **0.9967** | **1.0000** |
+- **Accuracy:** 95.56%
+- **Precision:** 95.28%
+- **Recall:** 94.08%
+- **F1-Score:** 0.9467
+- **ROC-AUC:** 0.9860
 
-## 2. Confusion Matrix (Random Forest)
+## Confusion Matrix
 
-- True Negatives (Correctly Identified Benign): **150**
-- False Positives (Benign misclassified as Malicious): **0**
-- False Negatives (Malicious missed): **1**
-- True Positives (Correctly Flagged Attacks): **149**
-
-## 3. Top Feature Importances
-
-- `count_questions`: 23.44%
-- `keyword_hits`: 22.97%
-- `count_equals`: 13.29%
-- `url_length`: 11.23%
-- `url_entropy`: 10.94%
-- `path_length`: 3.93%
-- `domain_length`: 3.72%
-- `digit_ratio`: 3.20%
+- True Negatives: **8,684**
+- False Positives: **303**
+- False Negatives: **385**
+- True Positives: **6,116**

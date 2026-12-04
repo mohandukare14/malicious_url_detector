@@ -1,0 +1,138 @@
+========================================================================
+  PYTORCH NEURAL NETWORK TRAINING (100 EPOCHS ON CUDA)  
+========================================================================
+Device   : cuda (NVIDIA GeForce RTX 3050 A Laptop GPU)
+Log file : D:\malicious_url_detector\results\training_nn.log
+
+[1] Loading D:\malicious_url_detector\data\phishing-dataset\combined_reduced.json...
+    Raw: 77,677 | Unique: 77,438 (Benign=44,936, Phishing=32,502)
+
+[2] Stratified 80/20 Split: Train=61,950 | Val/Test=15,488
+    Encoded & staged tensors on cuda in 38.40s
+
+[3] Model Architecture: PhishingNeuralNet (1,231,233 trainable parameters)
+
+[4] Training for 100 epochs on cuda...
+    Epoch 001/100 | TrainLoss: 0.2505 | ValAcc: 93.89% | ValF1: 0.9252 | ValAUC: 0.9842 | ETA: 69m 08s *
+    Epoch 002/100 | TrainLoss: 0.1117 | ValAcc: 94.27% | ValF1: 0.9320 | ValAUC: 0.9863 | ETA: 117m 48s *
+    Epoch 003/100 | TrainLoss: 0.0607 | ValAcc: 94.26% | ValF1: 0.9314 | ValAUC: 0.9852 | ETA: 123m 46s
+    Epoch 004/100 | TrainLoss: 0.0351 | ValAcc: 94.55% | ValF1: 0.9348 | ValAUC: 0.9864 | ETA: 122m 09s *
+    Epoch 005/100 | TrainLoss: 0.0231 | ValAcc: 94.91% | ValF1: 0.9385 | ValAUC: 0.9870 | ETA: 123m 54s *
+    Epoch 006/100 | TrainLoss: 0.0170 | ValAcc: 94.59% | ValF1: 0.9355 | ValAUC: 0.9861 | ETA: 123m 47s
+    Epoch 007/100 | TrainLoss: 0.0140 | ValAcc: 94.50% | ValF1: 0.9352 | ValAUC: 0.9854 | ETA: 123m 58s
+    Epoch 008/100 | TrainLoss: 0.0112 | ValAcc: 94.69% | ValF1: 0.9371 | ValAUC: 0.9859 | ETA: 125m 41s
+    Epoch 009/100 | TrainLoss: 0.0097 | ValAcc: 94.85% | ValF1: 0.9383 | ValAUC: 0.9866 | ETA: 121m 24s
+    Epoch 010/100 | TrainLoss: 0.0094 | ValAcc: 95.05% | ValF1: 0.9410 | ValAUC: 0.9865 | ETA: 117m 59s *
+    Epoch 011/100 | TrainLoss: 0.0089 | ValAcc: 94.87% | ValF1: 0.9387 | ValAUC: 0.9864 | ETA: 114m 50s
+    Epoch 012/100 | TrainLoss: 0.0075 | ValAcc: 95.02% | ValF1: 0.9408 | ValAUC: 0.9860 | ETA: 111m 52s
+    Epoch 013/100 | TrainLoss: 0.0057 | ValAcc: 94.73% | ValF1: 0.9376 | ValAUC: 0.9854 | ETA: 110m 24s
+    Epoch 014/100 | TrainLoss: 0.0052 | ValAcc: 95.14% | ValF1: 0.9418 | ValAUC: 0.9868 | ETA: 107m 31s *
+    Epoch 015/100 | TrainLoss: 0.0056 | ValAcc: 94.87% | ValF1: 0.9393 | ValAUC: 0.9857 | ETA: 104m 53s
+    Epoch 016/100 | TrainLoss: 0.0060 | ValAcc: 94.91% | ValF1: 0.9395 | ValAUC: 0.9855 | ETA: 102m 39s
+    Epoch 017/100 | TrainLoss: 0.0064 | ValAcc: 94.78% | ValF1: 0.9370 | ValAUC: 0.9857 | ETA: 100m 25s
+    Epoch 018/100 | TrainLoss: 0.0064 | ValAcc: 95.14% | ValF1: 0.9420 | ValAUC: 0.9867 | ETA: 98m 21s *
+    Epoch 019/100 | TrainLoss: 0.0039 | ValAcc: 95.13% | ValF1: 0.9414 | ValAUC: 0.9873 | ETA: 96m 22s
+    Epoch 020/100 | TrainLoss: 0.0024 | ValAcc: 95.20% | ValF1: 0.9428 | ValAUC: 0.9871 | ETA: 96m 05s *
+    Epoch 021/100 | TrainLoss: 0.0024 | ValAcc: 95.14% | ValF1: 0.9413 | ValAUC: 0.9875 | ETA: 95m 34s
+    Epoch 022/100 | TrainLoss: 0.0021 | ValAcc: 95.27% | ValF1: 0.9430 | ValAUC: 0.9874 | ETA: 94m 41s *
+    Epoch 023/100 | TrainLoss: 0.0023 | ValAcc: 95.14% | ValF1: 0.9419 | ValAUC: 0.9862 | ETA: 93m     E    Epoch 024/100 | TrainLoss: 0.0028 | ValAcc: 95.07% | ValF1: 0.9411 | ValAUC: 0.985    Epoch 029/100     Epoch 025/100 | TrainLoss: 0.0030 | ValAcc: 94.90% | ValF1: 0.9392 | ValAUC: 0.9853 | ETA: 92m 30s
+    Epoch 026/100 | TrainLoss: 0.0033 | ValAcc: 95.18% | ValF1: 0.9421 | ValAUC: 0.9867 | ETA: 91m 57s
+    Epoch 027/100 | TrainLoss: 0.0026 | V    Epoch 032/100 | TrainLoss: 0.0034 | ValAcc: 94.91% | ValF1:    Epoch 028/100 | TrainLoss: 0.0024 | ValAcc: 95.27% | ValF1: 0.9434 | ValAUC: 0.9866 | ETA: 89m 41s *
+    Epoch 029/100 | TrainLoss: 0.0026 | ValAcc: 95.22% | ValF1: 0.9426 | ValAUC: 0.9859 | ETA: 89m    Ep    Epoch 030/100 | TrainLoss: 0.0029 | ValAcc: 95.06% | ValF1: 0.9410 | ValAUC: 0.    Epoch 036/100 | T    Epoch 031/100 | TrainLoss: 0.0029 | ValAcc: 95.07% | ValF1: 0.94    Epoch 037/100 | TrainLoss: 0.002    Epoch 032/100 | TrainLoss: 0.0034 | ValAcc: 94.91    Epoch 038/100 | TrainLoss: 0.0014 | ValAcc: 95.    Epoch 033/100 | TrainLoss: 0.0030     Epoch 039/100 | TrainLoss: 0.0012 | ValAcc: 95.26% | ValF1: 0.    Epoch 034/100 | Tra    Epoch 040/100 | TrainLoss: 0.0014 | ValAcc: 95.14% | ValF1: 0.9417 | ValAUC:     Epoc    Epoch 041/100 | TrainLoss: 0.0015 | ValAcc: 95.25% | ValF1: 0.9432 | ValAUC: 0.9862
+    Epoch 042/100 | TrainLoss: 0.0014 | ValAcc: 95.29% | ValF1: 0.9433 | ValAUC: 0.9863
+    Epoch 043/100 | TrainLoss: 0.0010 | ValAcc: 95.02% | ValF1: 0.9407 | ValAUC: 0.9850
+    Epoch 044/100 | TrainLoss: 0.0009 | ValAcc: 95.18% | ValF1: 0.9425 | ValAUC: 0.9857
+    Epoch 045/100 | TrainLoss: 0.0008 | ValAcc: 95.39% | ValF1: 0.9445 | ValAUC: 0.9865 *
+    Epoch 046/100 | TrainLoss: 0.0010 | ValAcc: 95.46% | ValF1: 0.9455 | ValAUC: 0.9867 *
+    Epoch 047/100 | TrainLoss: 0.0007 | ValAcc: 95.29% | ValF1: 0.9439 | ValAUC: 0.9858
+    Epoch 048/100 | TrainLoss: 0.0007 | ValAcc: 95.38% | ValF1: 0.9445 | ValAUC: 0.9864
+    Epoch 049/100 | TrainLoss: 0.0006 | ValAcc: 95.36% | ValF1: 0.9445 | ValAUC: 0.9864
+    Epoch 050/100 | TrainLoss: 0.0008 | ValAcc: 95.33% | ValF1: 0.9442 | ValAUC: 0.9858
+    Epoch 051/100 | TrainLoss: 0.0007 | ValAcc: 95.36% | ValF1: 0.9446 | ValAUC: 0.9856
+    Epoch 052/100 | TrainLoss: 0.0006 | ValAcc: 95.37% | ValF1: 0.9446 | ValAUC: 0.9858
+    Epoch 053/100 | TrainLoss: 0.0006 | ValAcc: 95.39% | ValF1: 0.9448 | ValAUC: 0.9861
+    Epoch 054/100 | TrainLoss: 0.0005 | ValAcc: 95.54% | ValF1: 0.9466 | ValAUC: 0.9862 *
+    Epoch 055/100 | TrainLoss: 0.0005 | ValAcc: 95.42% | ValF1: 0.9449 | ValAUC: 0.9860
+    Epoch 056/100 | TrainLoss: 0.0005 | ValAcc: 95.52% | ValF1: 0.9462 | ValAUC: 0.9861
+    Epoch 057/100 | TrainLoss: 0.0005 | ValAcc: 95.44% | ValF1: 0.9453 | ValAUC: 0.9859
+    Epoch 058/100 | TrainLoss: 0.0005 | ValAcc: 95.33% | ValF1: 0.9441 | ValAUC: 0.9855
+    Epoch 059/100 | TrainLoss: 0.0004 | ValAcc: 95.49% | ValF1: 0.9459 | ValAUC: 0.9860
+    Epoch 060/100 | TrainLoss: 0.0004 | ValAcc: 95.53% | ValF1: 0.9463 | ValAUC: 0.9858
+    Epoch 061/100 | TrainLoss: 0.0005 | ValAcc: 95.54% | ValF1: 0.9465 | ValAUC: 0.9865
+    Epoch 062/100 | TrainLoss: 0.0004 | ValAcc: 95.56% | ValF1: 0.9467 | ValAUC: 0.9860 *
+    Epoch 063/100 | TrainLoss: 0.0005 | ValAcc: 95.51% | ValF1: 0.9461 | ValAUC: 0.9860
+    Epoch 064/100 | TrainLoss: 0.0005 | ValAcc: 95.48% | ValF1: 0.9459 | ValAUC: 0.9859
+    Epoch 065/100 | TrainLoss: 0.0004 | ValAcc: 95.42% | ValF1: 0.9451 | ValAUC: 0.9858
+    Epoch 066/100 | TrainLoss: 0.0003 | ValAcc: 95.46% | ValF1: 0.9455 | ValAUC: 0.9861
+    Epoch 067/100 | TrainLoss: 0.0004 | ValAcc: 95.45% | ValF1: 0.9455 | ValAUC: 0.9859
+    Epoch 068/100 | TrainLoss: 0.0005 | ValAcc: 95.38% | ValF1: 0.9446 | ValAUC: 0.9859
+    Epoch 069/100 | TrainLoss: 0.0005 | ValAcc: 95.45% | ValF1: 0.9454 | ValAUC: 0.9858
+    Epoch 070/100 | TrainLoss: 0.0004 | ValAcc: 95.42% | ValF1: 0.9449 | ValAUC: 0.9857
+    Epoch 071/100 | TrainLoss: 0.0004 | ValAcc: 95.49% | ValF1: 0.9458 | ValAUC: 0.9858
+    Epoch 072/100 | TrainLoss: 0.0004 | ValAcc: 95.53% | ValF1: 0.9462 | ValAUC: 0.9858
+    Epoch 073/100 | TrainLoss: 0.0004 | ValAcc: 95.56% | ValF1: 0.9466 | ValAUC: 0.9858
+    Epoch 074/100 | TrainLoss: 0.0004 | ValAcc: 95.53% | ValF1: 0.9463 | ValAUC: 0.9858
+    Epoch 075/100 | TrainLoss: 0.0003 | ValAcc: 95.53% | ValF1: 0.9462 | ValAUC: 0.9859
+    Epoch 076/100 | TrainLoss: 0.0004 | ValAcc: 95.49% | ValF1: 0.9458 | ValAUC: 0.9858
+    Epoch 077/100 | TrainLoss: 0.0004 | ValAcc: 95.49% | ValF1: 0.9459 | ValAUC: 0.9857
+    Epoch 078/100 | TrainLoss: 0.0004 | ValAcc: 95.44% | ValF1: 0.9452 | ValAUC: 0.9858
+    Epoch 079/100 | TrainLoss: 0.0004 | ValAcc: 95.51% | ValF1: 0.9461 | ValAUC: 0.9859
+    Epoch 080/100 | TrainLoss: 0.0004 | ValAcc: 95.47% | ValF1: 0.9456 | ValAUC: 0.9858
+    Epoch 081/100 | TrainLoss: 0.0004 | ValAcc: 95.42% | ValF1: 0.9449 | ValAUC: 0.9859
+    Epoch 082/100 | TrainLoss: 0.0004 | ValAcc: 95.44% | ValF1: 0.9452 | ValAUC: 0.9860
+    Epoch 083/100 | TrainLoss: 0.0004 | ValAcc: 95.50% | ValF1: 0.9458 | ValAUC: 0.9859
+    Epoch 084/100 | TrainLoss: 0.0004 | ValAcc: 95.45% | ValF1: 0.9454 | ValAUC: 0.9859
+    Epoch 085/100 | TrainLoss: 0.0003 | ValAcc: 95.52% | ValF1: 0.9461 | ValAUC: 0.9861
+    Epoch 086/100 | TrainLoss: 0.0004 | ValAcc: 95.46% | ValF1: 0.9457 | ValAUC: 0.9861
+    Epoch 087/100 | TrainLoss: 0.0003 | ValAcc: 95.49% | ValF1: 0.9458 | ValAUC: 0.9860
+    Epoch 088/100 | TrainLoss: 0.0004 | ValAcc: 95.46% | ValF1: 0.9454 | ValAUC: 0.9860
+    Epoch 089/100 | TrainLoss: 0.0003 | ValAcc: 95.48% | ValF1: 0.9457 | ValAUC: 0.9859
+    Epoch 090/100 | TrainLoss: 0.0003 | ValAcc: 95.45% | ValF1: 0.9454 | ValAUC: 0.9860
+    Epoch 091/100 | TrainLoss: 0.0003 | ValAcc: 95.47% | ValF1: 0.9456 | ValAUC: 0.9859
+    Epoch 092/100 | TrainLoss: 0.0003 | ValAcc: 95.45% | ValF1: 0.9454 | ValAUC: 0.9857
+    Epoch 093/100 | TrainLoss: 0.0003 | ValAcc: 95.47% | ValF1: 0.9456 | ValAUC: 0.9859
+    Epoch 094/100 | TrainLoss: 0.0004 | ValAcc: 95.46% | ValF1: 0.9456 | ValAUC: 0.9859
+    Epoch 095/100 | TrainLoss: 0.0004 | ValAcc: 95.45% | ValF1: 0.9455 | ValAUC: 0.9859
+    Epoch 096/100 | TrainLoss: 0.0003 | ValAcc: 95.45% | ValF1: 0.9455 | ValAUC: 0.9859
+    Epoch 097/100 | TrainLoss: 0.0003 | ValAcc: 95.45% | ValF1: 0.9455 | ValAUC: 0.9859
+    Epoch 098/100 | TrainLoss: 0.0004 | ValAcc: 95.47% | ValF1: 0.9457 | ValAUC: 0.9860
+    Epoch 099/100 | TrainLoss: 0.0003 | ValAcc: 95.46% | ValF1: 0.9455 | ValAUC: 0.9860
+    Epoch 100/100 | TrainLoss: 0.0003 | ValAcc: 95.47% | ValF1: 0.9457 | ValAUC: 0.9860
+
+[+] 100-epoch Neural Net training completed in 7058.34s
+    --------------------------------------------------
+    Best Val Accuracy  : 95.56%
+    Best Val Precision : 95.28%
+    Best Val Recall    : 94.08%
+    Best Val F1-Score  : 0.9467
+    Best Val ROC-AUC   : 0.9860
+    Confusion Matrix:
+[[8684  303]
+ [ 385 6116]]
+    --------------------------------------------------
+[+] Saved neural network weights to: D:\malicious_url_detector\models\phishing_detector_nn.pt
+[+] Updated evaluation report at: D:\malicious_url_detector\results\evaluation_metrics.md
+ 03s
+    Epoch 092/100 | TrainLoss: 0.0003 | ValAcc: 95.45% | ValF1: 0.9454 | ValAUC: 0.9857 | ETA: 09m 49s
+    Epoch 093/100 | TrainLoss: 0.0003 | ValAcc: 95.47% | ValF1: 0.9456 | ValAUC: 0.9859 | ETA: 08m 34s
+    Epoch 094/100 | TrainLoss: 0.0004 | ValAcc: 95.46% | ValF1: 0.9456 | ValAUC: 0.9859 | ETA: 07m 20s
+    Epoch 095/100 | TrainLoss: 0.0004 | ValAcc: 95.45% | ValF1: 0.9455 | ValAUC: 0.9859 | ETA: 06m 03s
+    Epoch 096/100 | TrainLoss: 0.0003 | ValAcc: 95.45% | ValF1: 0.9455 | ValAUC: 0.9859 | ETA: 04m 48s
+    Epoch 097/100 | TrainLoss: 0.0003 | ValAcc: 95.45% | ValF1: 0.9455 | ValAUC: 0.9859 | ETA: 03m 34s
+    Epoch 098/100 | TrainLoss: 0.0004 | ValAcc: 95.47% | ValF1: 0.9457 | ValAUC: 0.9860 | ETA: 02m 22s
+    Epoch 099/100 | TrainLoss: 0.0003 | ValAcc: 95.46% | ValF1: 0.9455 | ValAUC: 0.9860 | ETA: 01m 10s
+    Epoch 100/100 | TrainLoss: 0.0003 | ValAcc: 95.47% | ValF1: 0.9457 | ValAUC: 0.9860 | ETA: 00m 00s
+
+[+] 100-epoch Neural Net training completed in 6959.36s
+    --------------------------------------------------
+    Best Val Accuracy  : 95.56%
+    Best Val Precision : 95.28%
+    Best Val Recall    : 94.08%
+    Best Val F1-Score  : 0.9467
+    Best Val ROC-AUC   : 0.9860
+    Confusion Matrix:
+[[8684  303]
+ [ 385 6116]]
+    --------------------------------------------------
+[+] Saved neural network weights to: D:\malicious_url_detector\models\phishing_detector_nn.pt
+[+] Updated evaluation report at: D:\malicious_url_detector\results\evaluation_metrics.md

@@ -1,7 +1,7 @@
 import os
 import sys
 import joblib
-import pandas as pd
+import numpy as np
 
 # Add current dir to import feature extractor
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -9,7 +9,9 @@ from feature_extractor import extract_url_features
 
 def load_detector():
     project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    model_path = os.path.join(project_dir, "models", "phishing_detector_rf.joblib")
+    xgb_path = os.path.join(project_dir, "models", "phishing_detector_xgb.joblib")
+    rf_path = os.path.join(project_dir, "models", "phishing_detector_rf.joblib")
+    model_path = xgb_path if os.path.exists(xgb_path) else rf_path
     if not os.path.exists(model_path):
         raise FileNotFoundError(f"Model file not found at {model_path}. Run train.py first!")
     bundle = joblib.load(model_path)
@@ -23,10 +25,10 @@ def inspect_url(url: str, bundle=None):
     feature_names = bundle["feature_names"]
     
     feats = extract_url_features(url)
-    df_feats = pd.DataFrame([feats])[feature_names]
-    
-    pred = model.predict(df_feats)[0]
-    prob = model.predict_proba(df_feats)[0]
+    X_feats = np.array([[feats[k] for k in feature_names]], dtype=np.float32)
+
+    pred = model.predict(X_feats)[0]
+    prob = model.predict_proba(X_feats)[0]
     
     label_str = "MALICIOUS / PHISHING" if pred == 1 else "BENIGN (SAFE)"
     confidence = prob[1] if pred == 1 else prob[0]
