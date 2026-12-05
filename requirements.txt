@@ -1,6 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 numpy
-pandas
 scikit-learn
 joblib
 matplotlib
-python-pptx
+streamlit
+torch
