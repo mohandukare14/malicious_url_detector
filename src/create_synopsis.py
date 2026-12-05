@@ -223,42 +223,130 @@ def build_synopsis(project_dir: str):
     doc.save(docx_out)
     print(f"Synopsis DOCX saved: {docx_out}")
 
-    # Build matching PDF via fpdf2
+    # Build matching ZCOER-format PDF via fpdf2 (matching SYNOPSIS_old.pdf)
     pdf = FPDF()
-    pdf.set_auto_page_break(auto=True, margin=16)
-    pdf.set_margins(18, 16, 18)
+    pdf.set_auto_page_break(auto=True, margin=15)
+    pdf.set_margins(16, 14, 16)
     pdf.add_page()
-    pdf.set_font("Helvetica", "B", 13)
-    pdf.multi_cell(0, 6.5, "ZEAL EDUCATION SOCIETY'S\nZEAL COLLEGE OF ENGINEERING AND RESEARCH, NARHE, PUNE\nDepartment of Artificial Intelligence & Machine Learning (AIML)", align="C", new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(3)
-    pdf.set_font("Helvetica", "B", 14)
-    pdf.multi_cell(0, 7.5, "PROJECT SYNOPSIS -- SENTINEL AI (2026-2027)", align="C", new_x="LMARGIN", new_y="NEXT")
+
+    # Header matching ZCOER official format
+    pdf.set_font("Times", "B", 12)
+    pdf.cell(0, 5.5, "ZEAL EDUCATION SOCIETY'S", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Times", "B", 15)
+    pdf.cell(0, 6.5, "ZEAL COLLEGE OF ENGINEERING AND RESEARCH", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Times", "", 10.5)
+    pdf.cell(0, 5, "NARHE | PUNE - 41 | INDIA", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Times", "B", 11)
+    pdf.cell(0, 5.5, "Department Of Artificial Intelligence & Machine Learning (AIML)", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Times", "I", 9.5)
+    pdf.cell(0, 4.5, "(Accredited with Grade 'A' by NAAC)", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2)
+    pdf.set_draw_color(0, 0, 0)
+    pdf.set_line_width(0.6)
+    pdf.line(16, pdf.get_y(), 194, pdf.get_y())
+    pdf.ln(2)
+
+    # Record Table
+    pdf.set_line_width(0.25)
+    pdf.set_font("Times", "B", 9.5)
+    pdf.cell(65, 6, "Record No.: ZCOER-ACAD/R/44A", border=1)
+    pdf.cell(55, 6, "Revision: 00", border=1)
+    pdf.cell(58, 6, "Date: 01/04/2021", border=1, new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2)
+
+    # PROJECT SYNOPSIS banner
+    pdf.set_fill_color(242, 242, 242)
+    pdf.set_font("Times", "B", 13)
+    pdf.cell(0, 8, "PROJECT SYNOPSIS", border=1, fill=True, align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2)
+    pdf.set_font("Times", "B", 9.5)
+    pdf.cell(0, 5.5, "Department: AIML   |   Academic Year: 2026-2027   |   Sem: II   |   Div: C_C1   |   Team: THE SCABBARDS", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.line(16, pdf.get_y(), 194, pdf.get_y())
     pdf.ln(3)
 
     def sec(title, text):
-        pdf.set_font("Helvetica", "B", 10.5)
-        pdf.multi_cell(0, 6, title, new_x="LMARGIN", new_y="NEXT")
-        pdf.set_font("Helvetica", "", 9.8)
-        pdf.multi_cell(0, 5.2, text, new_x="LMARGIN", new_y="NEXT")
-        pdf.ln(2)
+        pdf.set_font("Times", "B", 10.5)
+        pdf.multi_cell(0, 5.5, title, new_x="LMARGIN", new_y="NEXT")
+        pdf.set_font("Times", "", 10.2)
+        pdf.multi_cell(0, 5.0, text, new_x="LMARGIN", new_y="NEXT")
+        pdf.ln(1.8)
 
-    sec("Team THE SCABBARDS (Div: C_C1) | Guide: Prof. Kajal Gauddab",
-        "1. PREMKUMAR JHA (AM2317) | 2. MOHAN DUKARE (AM2311) | 3. ADITYA DHANURE (AM2309) | 4. VEDANT JADHAV (AM2316) | 5. ATHARVA GOSAVI (AM2315)")
-    sec("Proposed Title:", "SENTINEL AI: Zero-Day Phishing & Malicious URL Detection Using Deep Learning & ML Analytics")
-    sec("Relevance & Introduction:",
-        "Static URL blacklists fail on newly registered zero-day phishing domains, and over 80% of phishing sites use HTTPS. "
-        "SENTINEL AI combines a 19-feature scheme-normalized lexical extractor with XGBoost CUDA (813,092 URLs -> 89.44% acc, 0.9627 AUC) "
-        "and a 100-epoch PyTorch PhishingNeuralNet (Char-CNN + 4,096-dim N-Gram MLP, 1.23M params on 77,438 multi-vector samples -> 95.56% acc, 0.9860 AUC).")
-    sec("Objectives:",
-        "- De-bias URL lexical extraction via scheme normalization.\n"
-        "- Train & benchmark GPU XGBoost and PyTorch PhishingNeuralNet.\n"
-        "- Deliver real-time CLI (src/predict.py) and Streamlit web platform (app.py).")
+    sec("1) Name of the College:", "Zeal College of Engineering & Research, Narhe, Pune - 411041")
+    sec("2) Name of the Course:", "Bachelor of Engineering (B.E.) in Artificial Intelligence & Machine Learning (AIML)")
 
-    pdf.set_font("Helvetica", "B", 10.5)
-    pdf.multi_cell(0, 6, "System Block Diagram:", new_x="LMARGIN", new_y="NEXT")
+    # 3) Student & Group Table
+    pdf.set_font("Times", "B", 10.5)
+    pdf.cell(0, 5.5, "3) Name of the Students & Group Details:", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Times", "B", 9)
+    pdf.set_fill_color(242, 242, 242)
+    pdf.cell(32, 6, "Team / Group", border=1, fill=True)
+    pdf.cell(62, 6, "Names of the Students", border=1, fill=True)
+    pdf.cell(52, 6, "Project Title", border=1, fill=True)
+    pdf.cell(32, 6, "Guide", border=1, fill=True, new_x="LMARGIN", new_y="NEXT")
+
+    pdf.set_font("Times", "", 8.5)
+    y_start = pdf.get_y()
+    pdf.multi_cell(32, 5, "THE SCABBARDS\n(Div: C_C1)", border=1)
+    y_end1 = pdf.get_y()
+    pdf.set_xy(48, y_start)
+    pdf.multi_cell(62, 4.5, "1. PREMKUMAR JHA (AM2317)\n2. MOHAN DUKARE (AM2311)\n3. ADITYA DHANURE (AM2309)\n4. VEDANT JADHAV (AM2316)\n5. ATHARVA GOSAVI (AM2315)", border=1)
+    y_end2 = pdf.get_y()
+    pdf.set_xy(110, y_start)
+    pdf.multi_cell(52, 4.5, "SENTINEL AI: Zero-Day Phishing & Malicious URL Detection Using Deep Learning & ML", border=1)
+    y_end3 = pdf.get_y()
+    pdf.set_xy(162, y_start)
+    pdf.multi_cell(32, 4.5, "Prof. Kajal Gauddab\n(Asst. Prof., AIML)", border=1)
+    pdf.set_y(max(y_end1, y_end2, y_end3) + 2)
+
+    sec("4) Date of Project Registration:", "21/11/2026")
+    sec("5) Name of the Guide:", "Prof. Kajal Gauddab (Assistant Professor, Dept. of AIML)")
+    sec("6) Proposed Title:", "SENTINEL AI: Zero-Day Phishing & Malicious URL Detection Using Deep Learning & ML Analytics")
+    sec("7) Relevance:",
+        "This project falls at the intersection of Cybersecurity, Deep Learning, and Threat Intelligence. "
+        "Conventional URL blacklists fail to stop zero-day phishing domains until after victims are compromised. "
+        "By combining scheme-normalized lexical features with GPU-accelerated neural networks, SENTINEL AI enables real-time zero-day detection across URLs, emails, SMS, and HTML.")
+    sec("8) Introduction:",
+        "Phishing attacks and credential-harvesting links account for over 80% of security breaches, and most modern phishing sites use valid HTTPS certificates. "
+        "SENTINEL AI extracts 19 lexical and Shannon-entropy features alongside a dual-branch PyTorch neural network (PhishingNeuralNet: Char-CNN + 4,096-dim Char N-Gram MLP, "
+        "1.23M parameters) trained for 100 epochs on 77,438 deduplicated multi-vector samples (95.56% accuracy, 0.9860 ROC-AUC), plus an XGBoost CUDA model trained on 813,092 unique URLs (89.44% accuracy, 0.9627 ROC-AUC).")
+
+    # 9) Literature Review Table
+    pdf.set_font("Times", "B", 10.5)
+    pdf.cell(0, 5.5, "9) Literature Review:", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Times", "B", 8.5)
+    pdf.set_fill_color(242, 242, 242)
+    lit_w = [10, 42, 48, 44, 34]
+    for h, w in zip(["Sr.", "Author / Work", "Methodology", "Dataset", "Accuracy"], lit_w):
+        pdf.cell(w, 6, h, border=1, fill=True)
+    pdf.ln()
+    pdf.set_font("Times", "", 8.2)
+    for row in rows2:
+        for val, w in zip(row, lit_w):
+            pdf.cell(w, 5.5, val, border=1)
+        pdf.ln()
+    pdf.ln(2)
+
+    sec("10) Objectives:",
+        "1. Engineer 19 lexical and Shannon-entropy features with scheme normalization to eliminate bare-domain bias.\n"
+        "2. Train and benchmark GPU XGBoost (813,092 URLs) and 100-epoch PyTorch PhishingNeuralNet (77,438 multi-vector samples).\n"
+        "3. Validate with deduplicated stratified splits (Accuracy, Precision, Recall, F1, ROC-AUC).\n"
+        "4. Deploy via CLI (src/predict.py) and SENTINEL AI Streamlit web app (app.py) for Streamlit Community Cloud.")
+
+    pdf.set_font("Times", "B", 10.5)
+    pdf.cell(0, 5.5, "11) System Block Diagram:", new_x="LMARGIN", new_y="NEXT")
     pdf.image(block_path, x=18, w=174)
-    pdf.ln(3)
-    sec("Undertaking:", "Prof. Kajal Gauddab (Guide, Dept. of AIML)  |  Mini Project Coordinator  |  HOD (AIML)")
+    pdf.ln(2)
+
+    sec("12) Proposed Work:",
+        "1. Data Ingestion & Cleaning: Deduplicate urls.json (813k) & combined_reduced.json (77.4k); strip http/https scheme bias.\n"
+        "2. Feature & Sequence Encoding: 19 lexical signals + 512-byte ASCII sequence + 4,096-dim 3-5 char n-grams.\n"
+        "3. GPU Training: XGBoost CUDA (3.30s, 89.44% acc, 0.9627 AUC) & PhishingNeuralNet (100 epochs, 95.56% acc, 0.9860 AUC).\n"
+        "4. Deployment: SENTINEL AI Streamlit web platform (app.py) & CLI inspector (src/predict.py).")
+
+    sec("13) Undertaking by the Guide:",
+        "The information given by us is correct and the necessary computing and software facilities are available at the institute.\n\n"
+        "_________________________                    _________________________                    _________________________\n"
+        "Prof. Kajal Gauddab (Guide)                    Mini Project Coordinator                    Head of Department (AIML)")
 
     pdf_out = os.path.join(project_dir, "SENTINEL_AI_Synopsis.pdf")
     pdf.output(pdf_out)
